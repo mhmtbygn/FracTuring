@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: If you use this code, please cite it as below.
+title: "FracTuring: source code"
+type: software
+authors:
+  - family-names: Tuncer
+    given-names: Turker
+  - family-names: Baygin
+    given-names: Mehmet
+  - family-names: Dogan
+    given-names: Sengul
+repository-code: "https://github.com/mhmtbygn/FracTuring"
+license: MIT
+date-released: 2026-12-23
