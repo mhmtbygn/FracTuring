@@ -12,10 +12,13 @@ import numpy as np, pandas as pd
 from scipy.stats import norm
 from fracturing import theory as th, loss as ls
 def capacity_sum(beta, N): m = 10 ** 6; s = float(th.cell_capacity(th.rho(1 + 2. * np.arange(m), beta)).sum()); return s + (th.cut_bound(beta, N) - th.cut_bound(beta, m)) / (2 * math.log(2))
-if __name__ == "__main__":
-    N = 10 ** 12; rows = []; old = pd.read_csv(R / "results/e1_capacity.csv")
+def factors(N=10 ** 12):
+    rows = []
     for a in (.95, .9, .85, .8, .75, .6):
-        b = 1 - a; B = th.cut_bound(b, N); A = float(old[(old.alpha == a) & (old.cells == N)].achieved.iloc[0]); assert A == th.sweep_bits(N, b); c = capacity_sum(b, N); k = float(th.rho(6 * N, b)); C6 = float(th.cell_capacity(k)) if k > 1e-6 else k * k / (2 * math.log(2)); I = N * C6; r = N / A
+        b = 1 - a; B = th.cut_bound(b, N); A = th.sweep_bits(N, b); c = capacity_sum(b, N); k = float(th.rho(6 * N, b)); C6 = float(th.cell_capacity(k)) if k > 1e-6 else k * k / (2 * math.log(2)); I = N * C6; r = N / A
         z = -norm.ppf(.01 / (A * 1000)); r_half = (norm.ppf(.89) / k) ** 2 * (1 - k * k); rows.append(dict(alpha=a, cells=N, bound=B, capacity_sum=c, ideal_code=I, repetition=A, gap=B / A, square_against_capacity=B / c, sweep_age=c / I, repetition_factor=I / A, repetition_at_error_011=r_half * C6, error_target=I / A / (r_half * C6), copies=r, error_of_one_decoding=.01 / (A * 1000), quantile=z, bound_over_ideal=B / I, bound_over_ideal_formula=4. ** -b / (2 * a - 1) / (6. ** (-2 * b) / (2 * math.log(2)))))
         x = rows[-1]; assert abs(x["square_against_capacity"] * x["sweep_age"] * x["repetition_at_error_011"] * x["error_target"] / x["gap"] - 1) < 1e-9
-    d = pd.DataFrame(rows); d.to_csv(R / "results/e16_gap.csv", index=False); print(d.T.to_string())
+    return pd.DataFrame(rows)
+if __name__ == "__main__":
+    d = factors(); old = pd.read_csv(R / "results/e1_capacity.csv"); assert all(float(old[(old.alpha == a) & (old.cells == n)].achieved.iloc[0]) == s for a, n, s in zip(d.alpha, d.cells, d.repetition))
+    d.to_csv(R / "results/e16_gap.csv", index=False); print(d.T.to_string())

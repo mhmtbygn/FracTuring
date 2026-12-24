@@ -18,7 +18,7 @@ Repository: https://github.com/mhmtbygn/FracTuring
 | e4 | one register on the cart |
 | e5 | mixtures of exponential stores: half-spread and true relative error |
 | e7, e23 | exact enumeration of the information bound; e23 has longer records and designed machines |
-| e9 | message in place of the tape: exact comparison, Monte Carlo averages with standard errors, protocol runs |
+| e9 | message in place of the tape: comparison of the two laws (all records enumerated, decay rates integrated by a 60-point quadrature), Monte Carlo averages with standard errors, protocol runs |
 | e10, e11, e19, e20 | sweeping memory: kinds of loss, failure curves, single decodings, biased coin |
 | e12, e17 | complete machine: reduced redundancy and designed redundancy |
 | e13 | number of control states and discrete crossover sizes |
@@ -35,7 +35,7 @@ python -m pytest -q tests
 for e in $(ls -v experiments/e[0-9]*.py); do python "$e"; done
 ```
 
-e12, e17 and e23 take longest. A single run of e17 at order 0.9 needs 3 x 10^10 head steps.
+The unit tests need no stored results. The scripts read results of earlier scripts, for example e16 those of e1, so run them in the order above. e12, e17 and e23 take longest. A single run of e17 at order 0.9 needs 3 x 10^10 head steps.
 
 ## Changes of the complete machine in this version
 

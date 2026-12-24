@@ -39,6 +39,6 @@ if __name__ == "__main__":
             big = np.array([1e40]); h = (1 - p) ** (-1 / (1 - A)) - 1; k = 1 / (2 * math.log(2)); lim.append(dict(p=p, c_nu=(1 / (1 - p) - 1) / math.log(2), turning_limit=float(curve(lambda u: capacity(u, 1 - p), big)[0]), upper_limit=float(curve(lambda u: divergence(u, 1 - p), big)[0]), age_where_retention_equals_1_minus_p=h, cells_at_that_age=h / 2))
             L = lim[-1]["turning_limit"]; lim[-1]["cells_for_half_of_the_limit"] = float(np.exp(np.interp(L / 2, t, np.log(n))))
     pd.DataFrame(rows).to_csv(R / "results/e22_information.csv", index=False); d = pd.DataFrame(lim); d.to_csv(R / "results/e22_limits.csv", index=False); print(d.to_string(), flush=True)
-    C_ = [int(x) for x in np.unique(np.round(np.logspace(1, 5, 33)).astype(int))]
-    with Pool(2) as pool: e = pd.DataFrame(pool.map(block, [(p, r) for r in C_[::-1] for p in PROB], chunksize=1))
+    C_ = sorted({*range(1, 101), *(int(x) for x in np.round(np.logspace(1, 5, 33)))})          # every number up to 100, then eight per decade
+    with Pool(4) as pool: e = pd.DataFrame(pool.map(block, [(p, r) for r in C_[::-1] for p in PROB], chunksize=1))
     e = e.sort_values(["p", "copies"]); e.to_csv(R / "results/e22_copies.csv", index=False); print(e.pivot_table(index="copies", columns="p", values="error").iloc[::4].to_string()); print(e.loc[e.groupby("p").error.idxmin()].to_string())

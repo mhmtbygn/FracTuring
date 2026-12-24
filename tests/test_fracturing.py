@@ -80,10 +80,8 @@ def test_count_law():
     assert np.abs(ls.count_law(np.full(301, .3)) - binom.pmf(np.arange(302), 301, .3)).max() < 1e-12; lo, hi = ls.wilson(8, 10); assert abs(lo - .4902) < 1e-3 and abs(hi - .9433) < 1e-3
 def test_two_level_memory(): D = mc.design(12, .2, 40., [6, 12]); assert mc.work(D, 4096, 5000)[0] == 0
 def test_gap_factors_multiply():
-    import pandas as pd
-    f = pathlib.Path(__file__).resolve().parents[1] / "results/e16_gap.csv"
-    if not f.exists(): pytest.skip("run experiments/e16_gap.py first")
-    d = pd.read_csv(f); assert np.allclose(d.square_against_capacity * d.sweep_age * d.repetition_factor, d.gap)
+    from experiments import e16_gap as e
+    d = e.factors(); assert np.allclose(d.square_against_capacity * d.sweep_age * d.repetition_factor, d.gap) and (d.repetition_factor > 1).all()
 def test_nearest_bound():
     from fracturing import loss as ls
     for kind, e, f in (("silent", 2, 1.), ("onesided", 1, 1.), ("erasure", 1, math.log2(3))):
