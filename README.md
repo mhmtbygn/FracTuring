@@ -37,11 +37,11 @@ for e in $(ls -v experiments/e[0-9]*.py); do python "$e"; done
 
 The unit tests need no stored results. The scripts read results of earlier scripts, for example e16 those of e1, so run them in the order above. e12, e17 and e23 take longest. A single run of e17 at order 0.9 needs 3 x 10^10 head steps.
 
-## Changes of the complete machine in this version
+## Complete machine
 
-- One set of design inequalities (`complete.sizes`) is used by the code and by the derivation.
-- The cart of the transition function starts one cell to the right of the main head, as in the compiled version. A test compares the first accesses of the two versions one by one.
-- The output is produced by a sweep that uses the registers on the cart. No external counter takes part.
-- Both versions use one criterion of a correct run: the machine halts, the number of simulated steps is right and all reported bits are right.
+- One set of design inequalities (`complete.sizes`) gives the numbers of copies for all runs.
+- The cart starts one cell to the right of the main head, in the compiled program and in the transition function. A test compares the first accesses of the two one by one.
+- The output is produced by a sweep that uses the registers on the cart.
+- A run is correct if the machine halts, the number of simulated steps is right and all reported bits are right.
 
 Versions used: Python 3.13.18, NumPy 2.5.5, SciPy 1.18.1, pandas 3.1.2, Matplotlib 3.11.2, pytest 9.2.0, gcc 13.3.0. Seeds are set in the scripts.
